@@ -99,3 +99,5 @@ export PATH="$HOME/.local/bin:/opt/lampp/bin:$PATH"
 
 # opencode
 export PATH=/home/boba/.opencode/bin:$PATH
+
+export PATH=$PATH:/home/boba/.spicetify

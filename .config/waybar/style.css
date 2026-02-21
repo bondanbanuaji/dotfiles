@@ -12,7 +12,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: bold;
     background: transparent;
     border: none;
@@ -29,16 +29,21 @@
  * =============================== */
 
 #custom-power {
-    background: alpha(@background, 0.65);
+    background: alpha(@bg-base, 0.65);
     color: @error;
     border-radius: 10px;
     padding: 0 10px;
     margin: 0 4px;
 }
 
-#custom-activity {
-    background: alpha(@background, 0.65);
+#custom-power:hover {
+    background-color: #45475a;
     color: @foreground;
+}
+
+#custom-activity {
+    background: alpha(@bg-base, 0.65);
+    color: @sand;
     border-radius: 10px;
     padding: 0 10px;
     margin: 0 4px;
@@ -46,8 +51,8 @@
 }
 
 #custom-activity:hover {
-    background-color: alpha(@select, 0.6);
-    color: @accent-primary;
+    background-color: #45475a;
+    color: @foreground;
 }
 
 /* ===============================
@@ -55,7 +60,7 @@
  * =============================== */
 
 #workspaces {
-    background: alpha(@background, 0.75);
+    background: alpha(@bg-base, 0.75);
     border-radius: 10px;
     padding: 0 4px;
 }
@@ -92,7 +97,7 @@
 #pulseaudio,
 #clock,
 #network {
-    background: alpha(@background, 0.65);
+    background: alpha(@bg-base, 0.65);
     border-radius: 10px;
     padding: 0 10px;
     margin: 0 3px;
@@ -107,7 +112,7 @@
 #pulseaudio:hover,
 #clock:hover,
 #network:hover {
-    background-color: alpha(@select, 0.6);
+    background-color: #45475a;
 }
 
 /* ===============================
@@ -115,7 +120,45 @@
  * =============================== */
 
 #custom-cava {
-    color: @red;
+    animation: cava-color-cycle 80s linear infinite;
+}
+
+@keyframes cava-color-cycle {
+    0% {
+        color: @red;
+    }
+
+    12.5% {
+        color: @orange;
+    }
+
+    25% {
+        color: @yellow;
+    }
+
+    37.5% {
+        color: @green;
+    }
+
+    50% {
+        color: @teal;
+    }
+
+    62.5% {
+        color: @blue;
+    }
+
+    75% {
+        color: @purple;
+    }
+
+    87.5% {
+        color: @pink;
+    }
+
+    100% {
+        color: @red;
+    }
 }
 
 #bluetooth {
@@ -147,28 +190,24 @@
  * NETWORK STATES
  * =============================== */
 
-#network {
+#network.wifi,
+#network.ethernet {
     color: @success;
 }
 
-#network.disconnected {
+#network.disconnected,
+#network.disabled,
+#network.linked {
     color: @error;
 }
 
-#network.linked {
-    color: @warning;
-}
-
-#network.ethernet {
-    color: @accent-secondary;
-}
 
 /* ===============================
  * NOTIFICATION / CUSTOM ICON
  * =============================== */
 
 #custom-miku {
-    background: alpha(@background, 0.65);
+    background: alpha(@bg-base, 0.65);
     background-image: url("assets/zero.png");
     background-repeat: no-repeat;
     background-position: center;
@@ -184,6 +223,6 @@
 }
 
 #custom-miku:hover {
-    background-color: alpha(@select, 0.6);
+    background-color: #45475a;
     opacity: 1;
 }
